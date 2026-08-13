@@ -8,6 +8,8 @@
   font-family: var(--font-mono);
   font-size: 0.85rem;
   color: var(--color-muted);
+  height: 100%;
+  min-height: 10rem;
 }
 
 .loader__spinner {

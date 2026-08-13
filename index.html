@@ -32,29 +32,52 @@
     </header>
 
     <main class="app">
-      <section class="search-section" aria-label="Recherche de ville">
-        <form id="search-form" class="search-form">
-          <label class="search-form__label" for="search-input">Ville</label>
-          <div class="search-form__row">
-            <input
-              id="search-input"
-              class="search-form__input"
-              type="search"
-              name="city"
-              placeholder="Paris, Lyon, Dakar…"
-              autocomplete="off"
-              required
-            />
-            <button class="btn btn--primary search-form__submit" type="submit">
-              Consulter
-            </button>
-          </div>
-        </form>
-      </section>
+      <div class="dashboard">
+        <section
+          class="dashboard__widget dashboard__widget--search"
+          aria-label="Recherche de ville"
+        >
+          <form id="search-form" class="search-form">
+            <label class="search-form__label" for="search-input">Ville</label>
+            <div class="search-form__row">
+              <input
+                id="search-input"
+                class="search-form__input"
+                type="search"
+                name="city"
+                placeholder="Paris, Lyon, Dakar…"
+                autocomplete="off"
+                required
+              />
+              <button class="btn btn--primary search-form__submit" type="submit">
+                Consulter
+              </button>
+            </div>
+          </form>
+        </section>
 
-      <div id="current-weather" class="current-weather" aria-live="polite"></div>
-      <div id="forecast" class="forecast-root"></div>
-      <div id="history" class="history-root"></div>
+        <div
+          id="current-weather"
+          class="dashboard__widget dashboard__widget--weather"
+          aria-live="polite"
+        ></div>
+
+        <div
+          id="weather-stats"
+          class="dashboard__widget dashboard__widget--stats"
+          aria-label="Détails météo"
+        ></div>
+
+        <div
+          id="history"
+          class="dashboard__widget dashboard__widget--history"
+        ></div>
+
+        <div
+          id="forecast"
+          class="dashboard__widget dashboard__widget--forecast"
+        ></div>
+      </div>
     </main>
 
     <footer class="site-footer">

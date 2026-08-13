@@ -40,7 +40,10 @@ weather-dashboard/
 ## Fonctionnalités
 
 - [x] Setup & architecture
-- [ ] Météo actuelle (recherche + affichage)
-- [ ] Prévisions sur 5 jours
-- [ ] Historique de recherche (localStorage)
-- [ ] UI responsive & finitions
+- [x] Ville par défaut au démarrage (`DEFAULT_CITY` dans `config.js`)
+- [x] Layout dashboard CSS Grid (widgets)
+- [x] Météo actuelle (recherche + affichage)
+- [x] Prévisions sur 5 jours
+- [x] Historique de recherche (localStorage)
+- [ ] Formatage heures UNIX
+- [ ] Limiter historique à 5 villes

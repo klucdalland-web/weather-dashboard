@@ -2,6 +2,7 @@
   padding: var(--space-4);
   background: var(--color-panel);
   border: var(--border);
+  height: 100%;
 }
 
 .forecast__empty {

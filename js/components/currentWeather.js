@@ -1,23 +1,11 @@
 import { escapeHtml, formatTemp, getWeatherTheme, iconUrl } from "../utils/helpers.js";
 
-export function renderWelcome(container) {
-  container.innerHTML = `
-    <section class="welcome" aria-labelledby="welcome-title">
-      <h2 id="welcome-title" class="welcome__title">Consultez la météo d'une ville</h2>
-      <p class="welcome__text">
-        Saisissez un nom de ville ci-dessus. Vous obtiendrez les conditions actuelles,
-        les prévisions sur cinq jours et l'historique de vos recherches.
-      </p>
-    </section>
-  `;
-}
-
-export function renderCurrentWeather(container, data) {
+export function renderCurrentWeather(mainRoot, statsRoot, data) {
   const { name, main, weather, wind, sys } = data;
   const condition = weather[0];
   const theme = getWeatherTheme(condition.icon);
 
-  container.innerHTML = `
+  mainRoot.innerHTML = `
     <article
       class="weather-card weather-card--${theme}"
       aria-label="Météo actuelle à ${escapeHtml(name)}"
@@ -42,22 +30,24 @@ export function renderCurrentWeather(container, data) {
           <p class="weather-card__desc">${escapeHtml(condition.description)}</p>
         </div>
       </div>
-
-      <dl class="weather-card__details">
-        <div class="weather-card__stat">
-          <dt>Ressenti</dt>
-          <dd>${formatTemp(main.feels_like)}</dd>
-        </div>
-        <div class="weather-card__stat">
-          <dt>Humidité</dt>
-          <dd>${main.humidity} %</dd>
-        </div>
-        <div class="weather-card__stat">
-          <dt>Vent</dt>
-          <dd>${Math.round(wind.speed)} m/s</dd>
-        </div>
-      </dl>
     </article>
+  `;
+
+  statsRoot.innerHTML = `
+    <div class="stat-widgets">
+      <article class="stat-widget">
+        <h3 class="stat-widget__label">Ressenti</h3>
+        <p class="stat-widget__value">${formatTemp(main.feels_like)}</p>
+      </article>
+      <article class="stat-widget">
+        <h3 class="stat-widget__label">Humidité</h3>
+        <p class="stat-widget__value">${main.humidity} %</p>
+      </article>
+      <article class="stat-widget">
+        <h3 class="stat-widget__label">Vent</h3>
+        <p class="stat-widget__value">${Math.round(wind.speed)} m/s</p>
+      </article>
+    </div>
   `;
 }
 

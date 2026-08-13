@@ -4,6 +4,41 @@
   padding-block: var(--space-6) var(--space-7);
 }
 
+.dashboard {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  grid-template-areas:
+    "search search search search search search search search search search search search"
+    "weather weather weather weather weather weather weather stats stats stats stats stats"
+    "history history history history history history history history history history history history"
+    "forecast forecast forecast forecast forecast forecast forecast forecast forecast forecast forecast forecast";
+  gap: var(--space-4);
+}
+
+.dashboard__widget {
+  min-width: 0;
+}
+
+.dashboard__widget--search {
+  grid-area: search;
+}
+
+.dashboard__widget--weather {
+  grid-area: weather;
+}
+
+.dashboard__widget--stats {
+  grid-area: stats;
+}
+
+.dashboard__widget--history {
+  grid-area: history;
+}
+
+.dashboard__widget--forecast {
+  grid-area: forecast;
+}
+
 .site-footer {
   width: min(100% - 2rem, var(--max-width));
   margin-inline: auto;
@@ -34,16 +69,11 @@
   font-size: 1.25rem;
 }
 
-.current-weather,
-.forecast-root,
-.history-root {
-  margin-top: var(--space-5);
-}
-
 .state-panel {
   padding: var(--space-5);
   background: var(--color-panel);
   border: var(--border);
+  height: 100%;
 }
 
 .state-panel--error {
@@ -62,20 +92,16 @@
   color: var(--color-ink);
 }
 
-.welcome {
-  padding: var(--space-5);
-  background: var(--color-panel);
-  border: var(--border);
-}
-
-.welcome__title {
-  font-size: 1.5rem;
-  margin-bottom: var(--space-3);
-}
-
-.welcome__text {
-  max-width: 40ch;
-  font-size: 0.95rem;
+@media (max-width: 900px) {
+  .dashboard {
+    grid-template-columns: 1fr 1fr;
+    grid-template-areas:
+      "search search"
+      "weather weather"
+      "stats stats"
+      "history history"
+      "forecast forecast";
+  }
 }
 
 @media (max-width: 639px) {
@@ -86,5 +112,16 @@
 
   .app {
     padding-block: var(--space-4) var(--space-5);
+  }
+
+  .dashboard {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "search"
+      "weather"
+      "stats"
+      "history"
+      "forecast";
+    gap: var(--space-3);
   }
 }
