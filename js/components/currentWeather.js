@@ -1,7 +1,13 @@
-import { escapeHtml, formatTemp, getWeatherTheme, iconUrl } from "../utils/helpers.js";
+import {
+  escapeHtml,
+  formatTemp,
+  formatTime,
+  getWeatherTheme,
+  iconUrl,
+} from "../utils/helpers.js";
 
 export function renderCurrentWeather(mainRoot, statsRoot, data) {
-  const { name, main, weather, wind, sys } = data;
+  const { name, main, weather, wind, sys, dt } = data;
   const condition = weather[0];
   const theme = getWeatherTheme(condition.icon);
 
@@ -13,7 +19,7 @@ export function renderCurrentWeather(mainRoot, statsRoot, data) {
       <header class="weather-card__head">
         <div>
           <h2 class="weather-card__city">${escapeHtml(name)}</h2>
-          <p class="weather-card__country">${escapeHtml(sys.country)}</p>
+          <p class="weather-card__country">${escapeHtml(sys.country)} · ${formatTime(dt)}</p>
         </div>
       </header>
 
@@ -46,6 +52,14 @@ export function renderCurrentWeather(mainRoot, statsRoot, data) {
       <article class="stat-widget">
         <h3 class="stat-widget__label">Vent</h3>
         <p class="stat-widget__value">${Math.round(wind.speed)} m/s</p>
+      </article>
+      <article class="stat-widget">
+        <h3 class="stat-widget__label">Lever du soleil</h3>
+        <p class="stat-widget__value">${formatTime(sys.sunrise)}</p>
+      </article>
+      <article class="stat-widget">
+        <h3 class="stat-widget__label">Coucher du soleil</h3>
+        <p class="stat-widget__value">${formatTime(sys.sunset)}</p>
       </article>
     </div>
   `;

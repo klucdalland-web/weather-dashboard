@@ -45,5 +45,5 @@ weather-dashboard/
 - [x] Météo actuelle (recherche + affichage)
 - [x] Prévisions sur 5 jours
 - [x] Historique de recherche (localStorage)
-- [ ] Formatage heures UNIX
-- [ ] Limiter historique à 5 villes
+- [x] Formatage heures UNIX (`formatTime` → `18:00`)
+- [x] Historique limité aux 5 dernières villes

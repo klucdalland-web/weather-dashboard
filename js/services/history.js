@@ -14,7 +14,7 @@ function writeHistory(items) {
 }
 
 export function getHistory() {
-  return readHistory();
+  return readHistory().slice(0, CONFIG.MAX_HISTORY);
 }
 
 export function addToHistory(city) {

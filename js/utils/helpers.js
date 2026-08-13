@@ -31,6 +31,14 @@ export function formatDate(timestamp, options = {}) {
   });
 }
 
+export function formatTime(timestamp) {
+  if (!timestamp) return "—";
+  const date = new Date(timestamp * 1000);
+  const hours = String(date.getHours()).padStart(2, "0");
+  const minutes = String(date.getMinutes()).padStart(2, "0");
+  return `${hours}:${minutes}`;
+}
+
 export function iconUrl(code, size = "@2x") {
   if (!code) return "";
   return `https://openweathermap.org/img/wn/${code}${size}.png`;

@@ -1,4 +1,10 @@
-import { escapeHtml, formatDate, formatTemp, iconUrl } from "../utils/helpers.js";
+import {
+  escapeHtml,
+  formatDate,
+  formatTemp,
+  formatTime,
+  iconUrl,
+} from "../utils/helpers.js";
 
 export function renderForecastPlaceholder(container) {
   container.innerHTML = `
@@ -17,6 +23,7 @@ export function renderForecast(container, list) {
       (day) => `
         <article class="forecast-card">
           <h3 class="forecast-card__day">${escapeHtml(day.label)}</h3>
+          <p class="forecast-card__time">${escapeHtml(day.time)}</p>
           <img
             class="forecast-card__icon"
             src="${iconUrl(day.icon, "@2x")}"
@@ -50,14 +57,18 @@ export function groupForecastByDay(items) {
   items.forEach((item) => {
     const date = new Date(item.dt * 1000);
     const key = date.toISOString().slice(0, 10);
+    const hour = date.getHours();
+    const noonDistance = Math.abs(hour - 12);
 
     if (!days.has(key)) {
       days.set(key, {
         label: formatDate(item.dt),
+        time: formatTime(item.dt),
         icon: item.weather[0].icon,
         description: item.weather[0].description,
         min: item.main.temp_min,
         max: item.main.temp_max,
+        noonDistance,
       });
       return;
     }
@@ -65,6 +76,13 @@ export function groupForecastByDay(items) {
     const day = days.get(key);
     day.min = Math.min(day.min, item.main.temp_min);
     day.max = Math.max(day.max, item.main.temp_max);
+
+    if (noonDistance < day.noonDistance) {
+      day.time = formatTime(item.dt);
+      day.icon = item.weather[0].icon;
+      day.description = item.weather[0].description;
+      day.noonDistance = noonDistance;
+    }
   });
 
   return Array.from(days.values()).slice(0, 5);

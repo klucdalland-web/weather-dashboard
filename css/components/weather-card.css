@@ -63,9 +63,14 @@
 
 .stat-widgets {
   display: grid;
+  grid-template-columns: 1fr 1fr;
   grid-template-rows: repeat(3, 1fr);
   gap: var(--space-3);
   height: 100%;
+}
+
+.stat-widget:first-child {
+  grid-column: 1 / -1;
 }
 
 .stat-widget {
@@ -96,8 +101,12 @@
 
 @media (max-width: 900px) {
   .stat-widgets {
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(2, 1fr);
     grid-template-rows: auto;
+  }
+
+  .stat-widget:first-child {
+    grid-column: auto;
   }
 }
 
