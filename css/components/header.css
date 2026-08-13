@@ -1,51 +1,51 @@
 .site-header {
-  position: sticky;
-  top: 0;
-  z-index: 40;
-  backdrop-filter: blur(14px);
-  background: rgba(7, 16, 24, 0.78);
-  border-bottom: 1px solid var(--color-line);
+  border-bottom: var(--border);
+  background: var(--color-panel);
 }
 
 .site-header__inner {
   width: min(100% - 2rem, var(--max-width));
   margin-inline: auto;
-  height: var(--header-h);
+  padding-block: var(--space-5);
   display: flex;
-  align-items: center;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-4);
 }
 
-.brand {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-3);
-}
-
-.brand__mark {
-  width: 1.35rem;
-  height: 1.35rem;
-  border-radius: 50%;
-  background: linear-gradient(135deg, var(--color-sky), var(--color-sky-deep));
-  box-shadow: 0 0 0 3px rgba(77, 184, 255, 0.2);
+.brand__kicker {
+  font-family: var(--font-sans);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+  margin-bottom: var(--space-1);
 }
 
 .brand__name {
-  font-family: var(--font-display);
-  font-weight: 800;
-  font-size: 1.35rem;
-  letter-spacing: -0.03em;
+  font-family: var(--font-serif);
+  font-size: clamp(1.6rem, 5vw, 2rem);
+  font-weight: 700;
+  line-height: 1;
+}
+
+.site-header__date {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--color-muted);
+  text-align: right;
+  text-transform: lowercase;
 }
 
 @media (max-width: 639px) {
-  :root {
-    --header-h: 3.75rem;
-  }
-
   .site-header__inner {
     width: min(100% - 1.25rem, var(--max-width));
+    flex-direction: column;
+    align-items: flex-start;
   }
 
-  .brand__name {
-    font-size: 1.15rem;
+  .site-header__date {
+    text-align: left;
   }
 }

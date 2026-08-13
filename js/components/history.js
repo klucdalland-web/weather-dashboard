@@ -4,8 +4,10 @@ export function renderHistory(container, items, { onSelect, onClear }) {
   if (!items.length) {
     container.innerHTML = `
       <section class="history history--empty" aria-labelledby="history-title">
-        <h2 id="history-title" class="section__title">Historique</h2>
-        <p class="history__empty">Vos recherches récentes s'afficheront ici.</p>
+        <div class="section__head">
+          <h2 id="history-title" class="section__title">Dernières villes</h2>
+        </div>
+        <p class="history__empty">Rien pour l'instant.</p>
       </section>
     `;
     return;
@@ -26,8 +28,8 @@ export function renderHistory(container, items, { onSelect, onClear }) {
   container.innerHTML = `
     <section class="history" aria-labelledby="history-title">
       <div class="section__head">
-        <h2 id="history-title" class="section__title">Historique</h2>
-        <button type="button" class="btn btn--ghost" id="history-clear">Effacer</button>
+        <h2 id="history-title" class="section__title">Dernières villes</h2>
+        <button type="button" class="btn btn--ghost" id="history-clear">Tout effacer</button>
       </div>
       <ul class="history__list">${list}</ul>
     </section>

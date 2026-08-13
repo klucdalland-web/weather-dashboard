@@ -17,7 +17,7 @@ export function escapeHtml(value) {
 
 export function formatTemp(value) {
   if (value == null || Number.isNaN(Number(value))) return "—";
-  return `${Math.round(Number(value))}°C`;
+  return `${Math.round(Number(value))}°`;
 }
 
 export function formatDate(timestamp, options = {}) {
@@ -34,4 +34,26 @@ export function formatDate(timestamp, options = {}) {
 export function iconUrl(code, size = "@2x") {
   if (!code) return "";
   return `https://openweathermap.org/img/wn/${code}${size}.png`;
+}
+
+export function getWeatherTheme(iconCode) {
+  const prefix = iconCode?.slice(0, 2) ?? "01";
+  const isNight = iconCode?.endsWith("n");
+
+  if (prefix === "01") return isNight ? "night" : "clear";
+  if (prefix === "02" || prefix === "03" || prefix === "04") return isNight ? "night" : "clouds";
+  if (prefix === "09" || prefix === "10") return "rain";
+  if (prefix === "11") return "thunder";
+  if (prefix === "13") return "snow";
+  if (prefix === "50") return "mist";
+  return "clear";
+}
+
+export function formatHeaderDate(date = new Date()) {
+  return date.toLocaleDateString("fr-FR", {
+    weekday: "long",
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+  });
 }

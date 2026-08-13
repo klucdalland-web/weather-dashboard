@@ -3,8 +3,10 @@ import { escapeHtml, formatDate, formatTemp, iconUrl } from "../utils/helpers.js
 export function renderForecastPlaceholder(container) {
   container.innerHTML = `
     <section class="forecast forecast--empty" aria-labelledby="forecast-title">
-      <h2 id="forecast-title" class="section__title">Prévisions sur 5 jours</h2>
-      <p class="forecast__empty">Les prévisions apparaîtront ici après une recherche.</p>
+      <div class="section__head">
+        <h2 id="forecast-title" class="section__title">Prévisions — 5 jours</h2>
+      </div>
+      <p class="forecast__empty">Aucune donnée pour l'instant.</p>
     </section>
   `;
 }
@@ -17,15 +19,15 @@ export function renderForecast(container, list) {
           <h3 class="forecast-card__day">${escapeHtml(day.label)}</h3>
           <img
             class="forecast-card__icon"
-            src="${iconUrl(day.icon)}"
+            src="${iconUrl(day.icon, "@2x")}"
             alt=""
-            width="48"
-            height="48"
+            width="40"
+            height="40"
           />
           <p class="forecast-card__desc">${escapeHtml(day.description)}</p>
           <p class="forecast-card__temps">
             <span class="forecast-card__max">${formatTemp(day.max)}</span>
-            <span class="forecast-card__min">${formatTemp(day.min)}</span>
+            <span class="forecast-card__min"> / ${formatTemp(day.min)}</span>
           </p>
         </article>
       `
@@ -35,7 +37,7 @@ export function renderForecast(container, list) {
   container.innerHTML = `
     <section class="forecast" aria-labelledby="forecast-title">
       <div class="section__head">
-        <h2 id="forecast-title" class="section__title">Prévisions sur 5 jours</h2>
+        <h2 id="forecast-title" class="section__title">Prévisions — 5 jours</h2>
       </div>
       <div class="forecast-grid">${cards}</div>
     </section>

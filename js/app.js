@@ -13,12 +13,14 @@ import {
 import { renderHistory } from "./components/history.js";
 import { renderLoader } from "./components/loader.js";
 import { addToHistory, clearHistory, getHistory } from "./services/history.js";
+import { formatHeaderDate } from "./utils/helpers.js";
 
 const searchForm = document.getElementById("search-form");
 const searchInput = document.getElementById("search-input");
 const currentWeatherRoot = document.getElementById("current-weather");
 const forecastRoot = document.getElementById("forecast");
 const historyRoot = document.getElementById("history");
+const headerDate = document.getElementById("header-date");
 
 function refreshHistory(onSelect) {
   renderHistory(historyRoot, getHistory(), {
@@ -50,6 +52,7 @@ async function loadWeather(city) {
 }
 
 function init() {
+  headerDate.textContent = formatHeaderDate();
   renderWelcome(currentWeatherRoot);
   renderForecastPlaceholder(forecastRoot);
   refreshHistory(loadWeather);
