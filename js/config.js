@@ -1,5 +1,5 @@
 export const CONFIG = {
-  API_KEY: "3613bf62c95a217a215297fbd9926433",
+  API_KEY: "48fb54ae11e9530d25fe701458eaa58d",
   DEFAULT_CITY: "Paris",
   BASE_URL: "https://api.openweathermap.org/data/2.5",
   ICON_BASE: "https://openweathermap.org/img/wn",
