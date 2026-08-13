@@ -1,0 +1,101 @@
+.app {
+  width: min(100% - 2rem, var(--max-width));
+  margin-inline: auto;
+  min-height: calc(100vh - var(--header-h) - 5rem);
+  padding-block: var(--space-6) var(--space-8);
+}
+
+.site-footer {
+  width: min(100% - 2rem, var(--max-width));
+  margin-inline: auto;
+  padding-block: var(--space-5) var(--space-7);
+  border-top: 1px solid var(--color-line);
+  font-size: 0.9rem;
+  color: var(--color-muted);
+  text-align: center;
+}
+
+.site-footer a {
+  color: var(--color-sky);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.section__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin-bottom: var(--space-4);
+}
+
+.section__title {
+  font-size: clamp(1.2rem, 2.5vw, 1.5rem);
+}
+
+.current-weather,
+.forecast-root,
+.history-root {
+  margin-top: var(--space-6);
+}
+
+.state-panel {
+  text-align: center;
+  padding: var(--space-8) var(--space-4);
+  color: var(--color-muted);
+  background: rgba(19, 34, 56, 0.55);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-lg);
+}
+
+.state-panel--error {
+  color: var(--color-danger);
+}
+
+.state-panel__title {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  color: var(--color-text);
+  margin-bottom: var(--space-2);
+}
+
+.welcome {
+  text-align: center;
+  padding: var(--space-8) var(--space-4);
+  background: rgba(19, 34, 56, 0.55);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-lg);
+}
+
+.welcome__icon {
+  font-size: 3rem;
+  margin-bottom: var(--space-4);
+}
+
+.welcome__title {
+  font-size: clamp(1.4rem, 3vw, 1.85rem);
+  margin-bottom: var(--space-3);
+}
+
+.welcome__text {
+  max-width: 36ch;
+  margin-inline: auto;
+}
+
+@media (max-width: 639px) {
+  .app,
+  .site-footer {
+    width: min(100% - 1.25rem, var(--max-width));
+  }
+
+  .app {
+    padding-block: var(--space-4) var(--space-6);
+  }
+
+  .current-weather,
+  .forecast-root,
+  .history-root {
+    margin-top: var(--space-5);
+  }
+}

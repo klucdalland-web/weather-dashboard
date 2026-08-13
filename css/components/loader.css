@@ -1,0 +1,25 @@
+.loader {
+  display: grid;
+  place-items: center;
+  gap: var(--space-4);
+  padding: var(--space-8);
+  color: var(--color-muted);
+  background: rgba(19, 34, 56, 0.55);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-lg);
+}
+
+.loader__spinner {
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 3px solid rgba(77, 184, 255, 0.2);
+  border-top-color: var(--color-sky);
+  border-radius: 50%;
+  animation: spin 0.85s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Weather Dashboard — météo interactive avec prévisions sur 5 jours."
+    />
+    <title>Weather Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=DM+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/variables.css" />
+    <link rel="stylesheet" href="css/reset.css" />
+    <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="css/layout.css" />
+    <link rel="stylesheet" href="css/components/header.css" />
+    <link rel="stylesheet" href="css/components/search.css" />
+    <link rel="stylesheet" href="css/components/weather-card.css" />
+    <link rel="stylesheet" href="css/components/forecast.css" />
+    <link rel="stylesheet" href="css/components/history.css" />
+    <link rel="stylesheet" href="css/components/buttons.css" />
+    <link rel="stylesheet" href="css/components/loader.css" />
+  </head>
+  <body>
+    <div class="sky-gradient" aria-hidden="true"></div>
+
+    <header class="site-header">
+      <div class="site-header__inner">
+        <a class="brand" href="#" aria-label="Weather Dashboard — accueil">
+          <span class="brand__mark" aria-hidden="true"></span>
+          <span class="brand__name">Weather Dashboard</span>
+        </a>
+      </div>
+    </header>
+
+    <main class="app">
+      <section class="search-section" aria-label="Recherche de ville">
+        <form id="search-form" class="search-form">
+          <label class="sr-only" for="search-input">Nom de la ville</label>
+          <input
+            id="search-input"
+            class="search-form__input"
+            type="search"
+            name="city"
+            placeholder="Rechercher une ville… (ex. Paris, Lyon, Dakar)"
+            autocomplete="off"
+            required
+          />
+          <button class="btn btn--primary search-form__submit" type="submit">
+            Rechercher
+          </button>
+        </form>
+      </section>
+
+      <div id="current-weather" class="current-weather" aria-live="polite"></div>
+      <div id="forecast" class="forecast-root"></div>
+      <div id="history" class="history-root"></div>
+    </main>
+
+    <footer class="site-footer">
+      <p>
+        Données :
+        <a
+          href="https://openweathermap.org/"
+          target="_blank"
+          rel="noopener noreferrer"
+          >OpenWeatherMap</a
+        >
+      </p>
+    </footer>
+
+    <script type="module" src="js/app.js"></script>
+  </body>
+</html>

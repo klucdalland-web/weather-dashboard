@@ -1,0 +1,29 @@
+.history {
+  padding: var(--space-5);
+  background: rgba(19, 34, 56, 0.55);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-lg);
+}
+
+.history__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.history__item {
+  padding: var(--space-2) var(--space-4);
+  background: rgba(7, 16, 24, 0.55);
+  border: 1px solid var(--color-line);
+  border-radius: 999px;
+  color: var(--color-text);
+  font-weight: 500;
+  transition:
+    border-color var(--duration) var(--ease-out),
+    background var(--duration) var(--ease-out);
+}
+
+.history__item:hover {
+  border-color: rgba(77, 184, 255, 0.45);
+  background: rgba(77, 184, 255, 0.08);
+}
