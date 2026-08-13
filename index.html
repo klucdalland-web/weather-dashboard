@@ -60,7 +60,12 @@
           id="current-weather"
           class="dashboard__widget dashboard__widget--weather"
           aria-live="polite"
-        ></div>
+        >
+          <div class="loader" role="status">
+            <div class="loader__spinner"></div>
+            <p>Chargement de la météo…</p>
+          </div>
+        </div>
 
         <div
           id="weather-stats"
@@ -84,6 +89,6 @@
       <p>Source : <a href="https://openweathermap.org/" target="_blank" rel="noopener noreferrer">OpenWeatherMap</a></p>
     </footer>
 
-    <script type="module" src="js/app.js"></script>
+    <script src="js/main.js" defer></script>
   </body>
 </html>

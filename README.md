@@ -12,7 +12,7 @@ Dashboard météo interactif en JavaScript vanilla — recherche de villes, pré
 python3 -m http.server 5500
 ```
 
-4. Ouvrir http://localhost:5500
+4. Ouvrir **http://localhost:5500** (pas le fichier `index.html` en double-clic)
 
 ## Architecture
 
